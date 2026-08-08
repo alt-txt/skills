@@ -46,10 +46,17 @@ If a full local-first sync engine is out of scope, approximate with: cached quer
 
 ## Design system governance
 
-- Small token set: color roles, type roles, elevation, space, radii.
-- Components owned by the product team—not a separate bureaucracy. Everyone contributes; reuse is cultural.
+- **shadcn/ui is the primitive layer.** All interactive controls come from
+  `@/components/ui/*`. Do not fork a second button/input/dialog system.
+- Add missing primitives with `npx shadcn@latest add <name>` — do not paste
+  simplified reimplementations.
+- Map shadcn CSS variables to the locked tokens in [visual-system.md](visual-system.md)
+  once in `globals.css`; pages never set one-off hex.
+- Admin composites (`AdminShell`, `AdminCard`, …) live in `@/components/admin/*`
+  and wrap shadcn. Specs: [components.md](components.md).
 - Prefer **rewriting a one-off** over expanding API surface with speculative variants.
-- One Figma source of truth mirrored by code tokens.
+- If a new element is needed, add it to `components.md` in the same change —
+  undocumented one-offs are defects.
 - Document behavior of shell components (sidebar, headers, tabs) as explicitly as visuals.
 
 ## Consistency & maintainability
@@ -58,6 +65,8 @@ If a full local-first sync engine is out of scope, approximate with: cached quer
 - Single **property editor** components reused in row, panel, and bulk.
 - Feature flags for internal dogfood before gradual rollout.
 - Ban duplicate visual patterns that mean the same thing.
+- Ban parallel primitive libraries (raw HTML controls, Headless UI + shadcn mix,
+  custom modal stacks). One primitive source: shadcn.
 
 ## Performance budgets (suggested)
 

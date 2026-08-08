@@ -4,11 +4,17 @@ Skills for AI coding agents (Cursor, Claude Code, Codex, and others) in the [Age
 
 ## Skills
 
+### dashboard-design-system
+
+Locked **dashboard-only** foundations: CSS tokens, typography, spacing, motion, iconography, and mandatory shadcn/ui primitives.
+
+**Use when:** theming or styling admin dashboards / ops consoles. Do **not** use for marketing sites.
+
 ### dashboard-product-design-standard
 
-Design exceptional dashboard-oriented software: product philosophy, information architecture, interaction patterns, visual system rules, engineering for feel, and decision trade-offs.
+Build consistent admin dashboards: shell, IA, Admin\* composites, ops patterns. Uses `dashboard-design-system` for tokens/primitives.
 
-**Use when:** designing or reviewing admin apps, productivity tools, SaaS consoles, internal tools, data tables, command palettes, settings, or any dense work-oriented interface.
+**Use when:** designing, building, or reviewing admin apps, ops dashboards, SaaS consoles, internal tools, data tables, or settings.
 
 ## Install
 
@@ -22,10 +28,11 @@ Global (all projects):
 npx skills add alt-txt/skills -g
 ```
 
-Specific skill / agents:
+Specific skills / agents:
 
 ```bash
 npx skills add alt-txt/skills \
+  --skill dashboard-design-system \
   --skill dashboard-product-design-standard \
   -a cursor -a claude-code -a codex \
   -g -y
@@ -40,11 +47,20 @@ npx skills add alt-txt/skills --list
 ## Layout
 
 ```
+dashboard-design-system/
+├── SKILL.md
+├── tokens.md
+├── typography.md
+├── shadcn.md
+├── components.md
+└── do-dont.md
+
 dashboard-product-design-standard/
 ├── SKILL.md
+├── components.md            # admin shell + composites
+├── visual-system.md         # density + silhouette → dashboard-design-system
 ├── information-architecture.md
 ├── interaction.md
-├── visual-system.md
 ├── engineering.md
 ├── decisions.md
 └── examples.md

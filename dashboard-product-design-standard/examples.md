@@ -1,6 +1,7 @@
 # Examples — before / after critiques
 
-Concrete critiques for dashboard surfaces. No brand imitation. Apply the standard, not a lookalike.
+Concrete critiques for dashboard surfaces. Apply the locked tokens + shadcn
+catalog in [components.md](components.md)—do not invent a parallel look.
 
 ---
 
@@ -12,7 +13,10 @@ Every row shows: checkbox, type icon, id, title, description snippet, 6 tags, as
 **Problems:** Cognitive overload; low rows-per-screen; mouse tax for property changes; description duplicates the entity page.
 
 **After (standard)**  
-Row: identity · title · 2–4 critical props (status glyph, priority, assignee, age). Hover reveals checkbox without layout shift. Click property → contextual editor. Space peeks description. Cmd/Ctrl-K runs any verb on highlight/selection.
+shadcn `Table` (or dense `AdminCard` rows): identity · title · 2–4 critical props
+(`AdminStatusMark`, priority, assignee, age). Hover reveals shadcn `Checkbox`
+without layout shift. Property edit via `Popover`/`Select`. Row menu =
+`DropdownMenu`. Cmd/Ctrl-K for verbs.
 
 **Why better:** Scan → decide → act stays in one viewport. Detail is progressive.
 
@@ -24,7 +28,9 @@ Row: identity · title · 2–4 critical props (status glyph, priority, assignee
 Stacked profile cards with large avatars, role dropdowns buried in “Manage,” no sort, search only by exact email.
 
 **After**  
-Dense table: name, email, role, last active, teams. Column sort/filter. Bulk role change via selection + same role command as single-row. Command palette: “Invite user”, “Remove member”.
+shadcn `Table` inside `AdminCard`: name, email, role, last active, teams.
+Column sort/filter. Bulk role via selection + same `DropdownMenu` verbs.
+Primary invite = `Button` `size="sm"`.
 
 **Why better:** Settings for resources are operational surfaces, not marketing layouts.
 
@@ -36,7 +42,9 @@ Dense table: name, email, role, last active, teams. Column sort/filter. Bulk rol
 Full-page wizard: 12 required fields, custom field builder, “configure workflow” gate before first save.
 
 **After**  
-Create sheet/dialog: title required; status/priority/assignee defaulted from context (current view/team). Optional fields collapsed. Cmd/Ctrl-Enter creates and opens another. Templates optional for recurring shapes—not mandatory to start.
+shadcn `Dialog` or `Sheet`: `Label` + `Input`/`Select`; title required;
+status/priority/assignee defaulted from context. Optional fields collapsed.
+Submit `Button` `default` `sm`. Cmd/Ctrl-Enter creates and opens another.
 
 **Why better:** Time-to-first-record beats completeness theater.
 

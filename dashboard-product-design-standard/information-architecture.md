@@ -2,18 +2,20 @@
 
 ## Shell anatomy
 
-Separate roles ruthlessly:
+Implement with `AdminShell` + `AdminNav` + `AdminMobileNav` per
+[components.md](components.md). Separate roles ruthlessly:
 
 | Region | Owns | Does not own |
 | --- | --- | --- |
-| **Sidebar** | Destinations: teams, inboxes, saved places, favorites | Filters, display options, record fields |
-| **App chrome / tabs** | History, parallel contexts, window-level navigation | Business logic |
-| **View header** | Title, filters, display options, primary create | Global settings |
-| **Main canvas** | The working set: list, board, timeline, canvas | Navigation chrome |
+| **Sidebar** (`AdminNav`) | Destinations grouped (Monitor / Catalog / …) | Filters, display options, record fields |
+| **Mobile nav** (`Sheet`) | Same destinations as sidebar | A second IA |
+| **View header** | Kicker, title, subtitle, primary create / refresh | Global settings |
+| **Main canvas** | Stats → cards → tables / lists | Navigation chrome |
 | **Context panel** | Metadata, properties, activity for the focused entity | Primary navigation |
-| **Overlays** | Commands, previews, confirmations | Permanent structure |
+| **Overlays** (shadcn Dialog/Sheet/Dropdown) | Commands, previews, confirmations | Permanent structure |
 
 Users should feel hierarchy after a minute of use even if they cannot name it.
+Do not ship top-nav-only admins or marketing “card dashboards.”
 
 ## Navigation hierarchy
 
