@@ -1,23 +1,24 @@
 # Tokens (dashboard only)
 
-Source of truth for **dashboard / admin UI**. Copy into the dashboard app’s
-`globals.css` and expose to Tailwind via `@theme inline`. Do not use for
-marketing or non-dashboard surfaces.
+Cool, neutral, dense product surface — not warm brochure cream, not marketing paper.
+
+Copy into the dashboard app’s `globals.css` and expose via `@theme inline`.
 
 ## Color
 
 ```css
 :root {
-  --canvas: #faf9f6;
-  --canvas-hover: #f3f1ec;
-  --ink: #1c1b1a;
-  --ink-2: #6b675f;
-  --ink-3: #9c978c;
-  --hairline: #e7e4dd;
-  --accent: #c8451f;
-  --accent-text: #a93a1a;
-  --ok: #3d7a50;
-  --err: #b3382c;
+  --canvas: #fafafa;
+  --canvas-hover: #f4f4f5;
+  --sidebar: #fafafa;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --ink-3: #a1a1aa;
+  --hairline: #e4e4e7;
+  --accent: #3f3f46; /* quiet signal; active nav uses hover fill, not loud chrome */
+  --accent-text: #27272a;
+  --ok: #16a34a;
+  --err: #dc2626;
   --radius: 0.5rem;
   color-scheme: light;
 }
@@ -27,25 +28,24 @@ marketing or non-dashboard surfaces.
 
 | Role | Token | Use |
 | --- | --- | --- |
-| Base background | `canvas` | `html`/`body`, app shell |
-| Elevated / card | `canvas` | Same as base — flat system; separate with hairline |
-| Hover / muted | `canvas-hover` | Row hover, muted fills, secondary button hover |
-| Primary text | `ink` | Body, titles, primary button fill |
-| Secondary text | `ink-2` | Supporting copy, inactive nav |
-| Tertiary / meta | `ink-3` | Kickers, timestamps, placeholders |
-| Border | `hairline` | Dividers, input borders, card outlines |
-| Focus / signal | `accent` | Focus ring, active nav rail — **not** primary button fill |
-| Accent text | `accent-text` | Rare text link emphasis on accent |
-| Success | `ok` | Live/healthy status |
-| Danger | `err` | Errors, destructive, alert borders |
+| Base background | `canvas` | App + main |
+| Sidebar | `sidebar` | Same family as canvas (optional slight shift later) |
+| Hover / muted | `canvas-hover` | Active nav, row hover |
+| Primary text | `ink` | Body, titles, primary button |
+| Secondary text | `ink-2` | Idle nav, descriptions |
+| Tertiary / meta | `ink-3` | Group labels, slugs, placeholders |
+| Border | `hairline` | Sidebar edge, table rules |
+| Focus ring | `accent` | Focus only — **not** thick orange nav rails |
+| Success | `ok` | Live/healthy |
+| Danger | `err` | Errors / destructive |
 
 ### Rules
 
-- Never use raw hex in TSX/components—only token utilities.
-- Do not introduce a second gray scale.
-- Status color never alone: pair with text or a status dot.
-- Dashboard accent may be swapped **only** if the whole dashboard theme
-  replaces `--accent` / `--accent-text` globally—not per page.
+- No raw hex in components.
+- No second gray scale.
+- Primary **buttons = ink fill**, not accent fill.
+- Active nav = `bg-canvas-hover`, not a bright accent bar.
+- Status color never alone — pair with text.
 
 ## Tailwind `@theme` bridge
 
@@ -53,6 +53,7 @@ marketing or non-dashboard surfaces.
 @theme inline {
   --color-canvas: var(--canvas);
   --color-canvas-hover: var(--canvas-hover);
+  --color-sidebar: var(--sidebar);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
@@ -81,70 +82,44 @@ marketing or non-dashboard surfaces.
 
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 10px;
 
-  --ease-placard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --duration-micro: 120ms;
   --duration-standard: 200ms;
-  --duration-choreography: 350ms;
 }
 ```
 
-Also keep shadcn `:root` aliases (`--background`, `--primary`, …) pointing at the
-same tokens — see [shadcn.md](shadcn.md).
+## Spacing (dense)
 
-## Spacing
-
-4px base scale only: `2, 4, 8, 12, 16, 24, 32, 48`.
+4px base: `2, 4, 8, 12, 16, 24, 32`.
 
 | Use | Value |
 | --- | --- |
-| Icon gap in button | 4–6px |
-| Inline meta gap | 8px |
-| Control padding Y | 8–10px |
-| Card padding | 16–24px (`p-4` / `p-5` / `p-6`) |
-| Section stack | 24px (`space-y-6`) |
-| Page padding | 16→24→40px responsive |
-
-Pack related items; separate unrelated groups with the next step—not extra borders.
+| Nav row | `h-8`, `px-2`, `gap-2` |
+| Page padding | `px-4 py-4` → `sm:px-6` |
+| Header → content | `mb-3` / `gap-3` |
+| Table cell | `py-2` |
+| Section stack | `gap-3` or `gap-4` — not `space-y-6` by default |
 
 ## Radius
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `radius-sm` | 6px | Inputs, tight chips |
-| `radius-md` | 8px | Buttons, nav items, alerts |
-| `radius-lg` | 12px | Cards, dialogs, sheets |
+| sm | 6px | Inputs |
+| md | 8px | Buttons, nav items |
+| lg | 10px | Dialogs/sheets |
 
-No `rounded-full` on buttons or nav items. Status dots may be circles (`size-1.5`).
+No pill buttons for primary actions.
 
 ## Elevation
 
-Flat dashboard UI:
-
-| Level | Treatment |
-| --- | --- |
-| Base | `bg-canvas` |
-| Region | `border border-hairline` |
-| Overlay | default shadcn Dialog/Sheet shadow only |
-
-No multi-layer card shadows. No glow. No glassmorphism.
+Flat: borders only. Overlays use default shadcn shadow. No card glow.
 
 ## Motion
 
-| Token | Value |
-| --- | --- |
-| `--ease-placard` | `cubic-bezier(0.2, 0, 0, 1)` |
-| `--duration-micro` | `120ms` |
-| `--duration-standard` | `200ms` |
-| `--duration-choreography` | `350ms` |
-
-Rules:
-
-- Animate **opacity / transform** only (occasional color).
-- Never animate width/height/top/left/margin.
-- Microfeedback ≤120ms; overlays ~200ms; choreography ≤350ms.
-- Honor `prefers-reduced-motion` (cut to instant/opacity).
+Micro 120ms, standard 200ms, ease `cubic-bezier(0.2, 0, 0, 1)`.  
+Opacity/transform only. Honor `prefers-reduced-motion`.
 
 ## Focus
 
@@ -152,26 +127,5 @@ Rules:
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-```
-
-shadcn controls also use `ring` → `--accent`. Keep both aligned.
-
-## Base element defaults
-
-```css
-html {
-  background: var(--canvas);
-  color: var(--ink);
-  color-scheme: light;
-}
-body {
-  margin: 0;
-  min-width: 320px;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 ```

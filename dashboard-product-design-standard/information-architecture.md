@@ -7,10 +7,10 @@ Implement with `AdminShell` + `AdminNav` + `AdminMobileNav` per
 
 | Region | Owns | Does not own |
 | --- | --- | --- |
-| **Sidebar** (`AdminNav`) | Destinations grouped (Monitor / Catalog / …) | Filters, display options, record fields |
-| **Mobile nav** (`Sheet`) | Same destinations as sidebar | A second IA |
-| **View header** | Kicker, title, subtitle, primary create / refresh | Global settings |
-| **Main canvas** | Stats → cards → tables / lists | Navigation chrome |
+| **Sidebar** (`AdminNav`) | Destinations: **icon + label only**, grouped by frequency | Long descriptions, filters, record fields |
+| **Mobile nav** (`Sheet`) | Same compact destinations | A second IA |
+| **View header** | Compact title, optional one-line desc, one primary CTA | Brochure subtitles, multi-CTA toolbars |
+| **Main canvas** | **Table/list first** (flush); stats only on overview | Card-wrapping the primary dataset |
 | **Context panel** | Metadata, properties, activity for the focused entity | Primary navigation |
 | **Overlays** (shadcn Dialog/Sheet/Dropdown) | Commands, previews, confirmations | Permanent structure |
 
@@ -49,11 +49,12 @@ Rules:
 
 ## Sidebar organization
 
-- Keep primary items scannable (roughly **5–9** persistent destinations).
-- Push infrequent destinations into **More** or search.
-- Allow **personalization** (reorder, hide, favorites) without allowing structural chaos.
-- Unread affordances: count vs dot—prefer calm signals; counts only when quantity matters.
-- Favorites are personal shortcuts, not a second information architecture.
+- Each item: **lucide icon + short label** (+ optional count badge). **No subtitle.**
+- Order groups by **daily operator frequency** (e.g. Inbox/Workflows before Settings).
+- Keep primary items scannable (**≤7** persistent destinations).
+- Push infrequent destinations into Settings or More.
+- Unread: calm count badge; not a second description line.
+- Active state: quiet background fill — not a thick accent rail.
 
 ## Settings organization
 

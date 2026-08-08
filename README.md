@@ -6,13 +6,13 @@ Skills for AI coding agents (Cursor, Claude Code, Codex, and others) in the [Age
 
 ### dashboard-design-system
 
-Locked **dashboard-only** foundations: CSS tokens, typography, spacing, motion, iconography, and mandatory shadcn/ui primitives.
+Locked **dashboard-only** foundations: cool neutral tokens, dense typography, spacing, and mandatory shadcn/ui (Linear-class density).
 
 **Use when:** theming or styling admin dashboards / ops consoles. Do **not** use for marketing sites.
 
 ### dashboard-product-design-standard
 
-Build consistent admin dashboards: shell, IA, Admin\* composites, ops patterns. Uses `dashboard-design-system` for tokens/primitives.
+Build Linear-class admin dashboards: compact icon+label nav, table-first pages, Admin\* composites. Uses `dashboard-design-system` for tokens/primitives.
 
 **Use when:** designing, building, or reviewing admin apps, ops dashboards, SaaS consoles, internal tools, data tables, or settings.
 

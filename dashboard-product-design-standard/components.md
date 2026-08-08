@@ -1,70 +1,67 @@
 # Element catalog + shadcn mapping
 
-**Rule:** If it is interactive, it is shadcn (or an Admin composite built on shadcn).
-Do not invent a parallel look.
+**Rule:** Interactive = shadcn (or Admin composite on shadcn).  
+**Quality bar:** Compact, hierarchical, table-first — like a serious ops tool (Linear-class density), not a marketing admin mock.
 
 Install missing primitives:
 
 ```bash
 npx shadcn@latest add button input textarea select checkbox switch label
 npx shadcn@latest add dialog sheet dropdown-menu popover tooltip
-npx shadcn@latest add table tabs badge separator scroll-area alert card
+npx shadcn@latest add table tabs badge separator scroll-area alert
 ```
 
-Map project CSS variables so shadcn semantic tokens (`background`, `primary`,
-`border`, `destructive`, `ring`, …) resolve to the dashboard tokens in
-[visual-system.md](visual-system.md).
+Do **not** default to wrapping every page in `Card`. Prefer hairline regions and tables.
+
+---
+
+## Critical anti-patterns (reject these)
+
+These match common bad agent output — **never ship them**:
+
+| Bad | Why | Do instead |
+| --- | --- | --- |
+| Nav item = title + 2-line description | Destroys hierarchy; everything looks equal-important | Icon + short label only; optional `Tooltip` |
+| Page title ~32–36px + long paragraph subtitle | Marketing layout | Title ~20–24px; one optional line ≤80 chars or omit |
+| Whole page body inside a padded rounded card | Double chrome; feels toy | Table/list flush in content; card only for true panels |
+| Always-visible `DELETE` / `REFRESH` buttons per row | Noise; scary destructive chrome | Row `DropdownMenu` (⋯); destructive inside menu |
+| Uppercase mono everywhere (kickers, buttons, columns) | Shouty “ops kit” aesthetic | Sans for UI; mono only for IDs/numbers/timestamps |
+| Wide airy gaps (`py-10`, `space-y-6` everywhere) | Low density | Tight shell padding; row ~36px |
+| Orange/thick active rail + cream brochure look | Wrong hierarchy signal | Quiet active fill; cool neutral canvas |
 
 ---
 
 ## 1. Primitives → shadcn (mandatory)
 
-| Need | Use | Do not use |
+| Need | Use |
+| --- | --- |
+| Action | `Button` |
+| Text | `Input`, `Textarea` |
+| Enum | `Select` |
+| Boolean | `Checkbox`, `Switch` |
+| Label | `Label` |
+| Modal | `Dialog` |
+| Drawer / mobile nav | `Sheet` |
+| Menus | `DropdownMenu` |
+| Hint | `Tooltip` |
+| Anchored panel | `Popover` |
+| Tabs | `Tabs` |
+| Data | `Table` |
+| Count / tag | `Badge` |
+| Rule | `Separator` |
+| Icons | `lucide-react` (`size-4`) |
+
+### Button matrix
+
+| Intent | variant | size |
 | --- | --- | --- |
-| Action | `Button` | `<button className="…">` |
-| Text field | `Input` | bare `<input>` |
-| Multiline | `Textarea` | bare `<textarea>` |
-| Select / enum | `Select` | bare `<select>` or custom listbox |
-| On/off | `Switch` | custom toggle |
-| Boolean | `Checkbox` | custom box |
-| Field label | `Label` | `<span>` pretending to be a label |
-| Modal | `Dialog` | custom overlay `div` |
-| Drawer / mobile nav | `Sheet` | custom slide-over |
-| Menu | `DropdownMenu` | absolute-positioned DIY menu |
-| Hover hint | `Tooltip` | `title=` for essential UI |
-| Anchored panel | `Popover` | DIY absolute panel |
-| Tabs | `Tabs` | button row faking tabs |
-| Data grid | `Table` | unstyled `<table>` without shared classes |
-| Chip / count | `Badge` | random rounded pill `span` |
-| Divider | `Separator` | inconsistent `border-t` one-offs (region rules OK) |
-| Scroll region | `ScrollArea` | when a pane must scroll independently |
-| Icons | `lucide-react` | emoji, random icon packs |
+| Primary (one per view) | `default` | `sm` |
+| Secondary | `outline` | `sm` |
+| Toolbar / quiet | `ghost` | `sm` |
+| Destructive (confirm flows) | `destructive` | `sm` |
+| Icon-only | `ghost` | `icon` + `aria-label` |
 
-### Button variants (locked)
-
-| Intent | `variant` | `size` | Notes |
-| --- | --- | --- | --- |
-| Primary page CTA | `default` | `sm` | Ink fill, canvas text |
-| Secondary | `outline` | `sm` | Hairline border |
-| Quiet | `ghost` | `sm` | Header/toolbar |
-| Dangerous | `destructive` | `sm` | Cancel run, delete |
-| Icon-only | `outline` or `ghost` | `icon` | Always `aria-label` |
-| Admin mono CTA | `default` | `sm` + `font-mono text-[11px] uppercase tracking-[0.08em]` | Optional for ops actions |
-
-Admin toolbar buttons are **`size="sm"`**. Do not mix `lg` in admin chrome.
-
-### Input look (locked)
-
-Shared admin field class (apply via `className` on shadcn `Input` / `Textarea`):
-
-```
-w-full font-mono text-sm text-ink bg-canvas border border-hairline rounded-md
-px-3 py-2.5 outline-none
-focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-accent
-placeholder:text-ink-3
-```
-
-Select triggers use the same border/radius/focus language.
+No uppercase tracking on buttons. Plain sentence or Title Case labels (“New type”, not “NEW TYPE”).
 
 ---
 
@@ -72,108 +69,139 @@ Select triggers use the same border/radius/focus language.
 
 ### `AdminShell`
 
-**Look**
-
-- Full-height `min-h-screen bg-canvas`
-- Desktop (`lg+`): CSS grid `16rem | 1fr`
-- Sidebar: sticky, full viewport height, `border-r border-hairline`, `bg-canvas`
-- Content: `max-w-6xl mx-auto px-4 py-8 sm:px-6 sm:py-10 xl:px-10`
-
-**Sidebar stack**
-
-1. **Brand block** (`border-b border-hairline px-6 py-6`)
-   - Product name: `font-sans text-lg font-semibold tracking-[-0.02em] text-ink`
-   - “Admin” tag: `ml-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3`
-   - One-line purpose: `mt-1 text-xs text-ink-3`
-2. **`AdminNav`** (scrollable `flex-1`)
-3. **Footer** (`border-t border-hairline p-4`)
-   - Optional email: `font-mono text-[10px] text-ink-3 truncate`
-   - Actions: shadcn `Button` `outline`/`ghost` `size="sm"` — “View site”, “Sign out”
-
-**Page header** (inside content column)
-
 ```
-kicker   font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3
-title    font-sans text-[30px] sm:text-[36px] font-medium tracking-[-0.025em] text-ink
-subtitle text-sm sm:text-[15px] leading-6 text-ink-2 max-w-2xl
-meta     font-mono text-[10px] uppercase tracking-[0.06em] text-ink-3  (e.g. Updated …)
-actions  shadcn Button group, size="sm", shrink-0
+Desktop: grid [15rem | 1fr]  (sidebar ~240px)
+Sidebar: sticky h-screen border-r border-hairline bg-sidebar
+Main:    min-w-0 flex flex-col
+Content: px-4 py-4 sm:px-6  (NOT py-8/py-10)
+Max width: none for list/table pages; max-w-5xl only for settings/forms
 ```
 
-Header sits on `border-b border-hairline pb-7 mb-8 sm:pb-8 sm:mb-10`.
-Children stack with `space-y-6`.
+**Sidebar stack (compact)**
 
-### `AdminMobileNav` (`< lg` only)
+1. **Brand** — `h-12` flex items-center `px-3`
+   - Wordmark `text-sm font-semibold` + optional muted “Admin”
+   - **No** tagline (“Operations workspace”)
+2. **`AdminNav`** — `flex-1 overflow-y-auto px-2 py-2`
+3. **Footer** — `border-t px-2 py-2`  
+   - Email truncated `text-xs text-ink-3`  
+   - `Button` ghost sm: View site / Sign out (icon+label or icon with tooltip)
 
-- Sticky bar `h-14 border-b border-hairline bg-canvas`
-- Left: mono “{Product} / Admin” + current section label
-- Right: shadcn `Button` `outline` `icon` → opens `Sheet` `side="left"`
-- Sheet width `min(88vw, 22rem)`, `bg-canvas`, nav items same as desktop
+### Page header (compact)
 
----
+```
+Row: [ title + optional one-line description ] ........ [ toolbar actions ]
+```
 
-## 3. Navigation
-
-### `AdminNav`
-
-Group destinations under labels (e.g. Monitor / Catalog / Distribution):
-
-| Part | Look |
+| Part | Spec |
 | --- | --- |
-| Group label | `px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-3` |
-| Item | `block rounded-md border-l-2 px-3 py-2.5` |
-| Item title | `text-sm font-medium` |
-| Item description | `mt-0.5 text-xs leading-4 text-ink-3` |
-| Active | `border-accent bg-canvas-hover text-ink` + `aria-current="page"` |
-| Idle | `border-transparent text-ink-2 hover:bg-canvas-hover hover:text-ink` |
+| Title | `text-lg` or `text-xl` font-semibold tracking-tight — **not** 30–36px |
+| Description | Optional `text-sm text-ink-2`; **max one line**; omit if redundant with title |
+| Kicker | Optional; if used, `text-xs text-ink-3` — **not** required mono uppercase block |
+| Actions | One primary `Button` sm; rest ghost/outline; no mono uppercase |
 
-Use Next.js `Link`. No icons required in nav; if used, lucide 16px, same optical size.
+Header padding: `pb-3 mb-3` + optional `border-b border-hairline`.  
+**No** huge `pb-7 mb-10` brochure headers.
 
-Keep **5–9** primary destinations. Group; don’t dump a flat list of 20.
+### Mobile
+
+`Sheet` left, same compact nav (icon + label). Sticky top bar `h-12`.
 
 ---
 
-## 4. Metrics & sections
+## 3. Navigation — hierarchy rules
 
-### `AdminStat`
+### What is important vs not
 
-Compact metric tile — **not** a marketing KPI card.
+| Priority | Examples | Treatment |
+| --- | --- | --- |
+| **Primary** (daily) | Inbox, Issues, Workflows, Catalog | Top groups; always visible; icon + label |
+| **Secondary** | Channels, Integrations | Lower group; same compact row |
+| **Tertiary** | Settings, Billing, Audit | Bottom group or below separator; never compete with Inbox |
+
+Order groups by **operator frequency**, not org-chart completeness.
+
+### `AdminNav` item (locked)
 
 ```
-container  rounded-lg border border-hairline bg-card p-4 sm:p-5
-           (alert → border-err)
-label      font-mono text-[12px] uppercase tracking-[0.08em] text-ink-2
-value      mt-2 font-mono text-[26px] leading-8 tabular-nums text-ink truncate
-           (alert → text-err)
-hint       mt-1 text-xs text-ink-3 truncate
+height:   h-8 (32px)
+layout:   flex items-center gap-2 px-2 rounded-md
+icon:     lucide size-4 text-ink-3 (active: text-ink)
+label:    text-[13px] font-medium truncate
+badge:    optional count Badge secondary, right-aligned
 ```
 
-Layout stats in a responsive grid: `grid gap-3 sm:grid-cols-2 xl:grid-cols-4`.
+**Forbidden on nav items:** description/subtitle lines under the label.
+
+Optional: `Tooltip` with the longer explanation on hover/focus.
+
+**Active:** `bg-canvas-hover text-ink` (quiet). No thick accent border rail required.  
+**Idle:** `text-ink-2 hover:bg-canvas-hover hover:text-ink`.  
+**Group label:** `px-2 pb-1 pt-3 text-[11px] font-medium text-ink-3` — sentence or small caps, not shouty tracking.
+
+```tsx
+// Shape
+{ label: "Monitor", items: [
+  { id: "inbox", href: "/admin", label: "Inbox", icon: Inbox },
+  { id: "workflows", href: "/admin/workflows", label: "Workflows", icon: Workflow },
+]}
+// description?: never rendered in the row
+```
+
+Keep **≤7** primary destinations visible. Push the rest under “More” or Settings.
+
+---
+
+## 4. Page body patterns
+
+### List / catalog / table pages (default)
+
+```
+AdminShell
+└─ header (compact)
+└─ toolbar row: search Input | filters | view options     (optional)
+└─ Table full width of content column
+   - NOT wrapped in AdminCard
+   - top border or subtle container only if needed
+```
+
+### `AdminStat` strip (overview only)
+
+Use a **tight** grid on overview dashboards only: `grid gap-2 sm:grid-cols-4`.  
+Compact: `p-3`, label `text-xs text-ink-3`, value `text-xl font-semibold tabular-nums`.  
+Do not lead every page with four vanity stats.
 
 ### `AdminCard`
 
-Section container for related content.
+Use **only** for:
 
-```
-section    rounded-lg border border-hairline bg-card p-5 sm:p-6
-           (alert → border-err)
-title      text-sm font-medium text-ink
-description mt-1 text-sm leading-5 text-ink-2 max-w-2xl
-action     trailing slot (shadcn Button size="sm")
-body       space-y-2
-```
+- Grouped settings blocks
+- True side panels
+- Alert/empty callouts that need a boundary
 
-Do **not** nest cards inside cards. Do not add drop shadows on cards.
+Do **not** wrap the primary table in a card titled “Catalog (N)” — put the count in the page header or table caption.
 
-### `AdminRow`
+### Rows & tables
 
-Key/value row inside a card:
+| Part | Spec |
+| --- | --- |
+| Head | `text-xs font-medium text-ink-3` — Title Case or short labels, not `TYPE` scream |
+| Cell | `text-[13px] text-ink` |
+| Secondary line in cell | `text-xs text-ink-3` (slug, path) |
+| Row | `h-10` / py-2; `hover:bg-canvas-hover` |
+| Status | Dot + lowercase label OR `Badge` outline — quiet |
+| Actions | Last column: `DropdownMenu` trigger `Button` ghost icon (`MoreHorizontal`) |
 
-```
-row    flex justify-between items-baseline gap-4
-label  font-mono text-[12px] text-ink-2
-value  font-mono text-sm tabular-nums text-ink  (alert → text-err)
-```
+Row actions:
+
+- Primary navigation = click row / title link
+- Refresh, delete, archive → menu items
+- Destructive menu item uses destructive text; confirm with `Dialog`
+
+### Empty / loading
+
+- Empty: one sentence + optional single outline button — no illustration
+- Loading: keep table chrome; skeleton rows — no full-page spinner
 
 ---
 
@@ -181,132 +209,39 @@ value  font-mono text-sm tabular-nums text-ink  (alert → text-err)
 
 ### `AdminStatusMark`
 
-Inline status with dot:
-
-```
-wrap   inline-flex items-center gap-1.5 font-mono text-[12px]
-dot    size-1.5 rounded-full
-       live → bg-ok | alert → bg-err | idle → bg-ink-3
-text   live → text-ink | alert → text-err | idle → text-ink-2
-```
-
-Use for run state, connection health, sync. For categorical tags in tables, prefer shadcn `Badge` `variant="secondary"` / `outline` / `destructive`.
+`inline-flex items-center gap-1.5 text-xs text-ink-2`  
+Dot `size-1.5 rounded-full`: live=`bg-ok`, alert=`bg-err`, else `bg-ink-3`.  
+Label lowercase/sentence (“researching”, “active”) — not `RESEARCHING`.
 
 ### `AdminStageBar`
 
-Horizontal stage tracker for pipelines / workflows:
-
-- Equal flex segments; bar `h-1.5 rounded-sm`
-- Done = `bg-ink`; current = `bg-ink/60`; todo = `bg-hairline`
-- Caption under each: `font-mono text-[10px] uppercase tracking-[0.06em]`
-- Current caption `text-ink`; others `text-ink-3`
-- Provide `aria-label` with current stage name
+Only on workflow detail / in-flight cards. Thin segments `h-1`. Hide on catalog tables.
 
 ### `AdminAlert`
 
-Blocking / important message:
-
-```
-role="alert"
-border border-err rounded-md p-4 bg-canvas
-title  font-mono text-[12px] uppercase tracking-[0.08em] text-err mb-2
-body   text-sm / mono for technical detail
-```
-
-Or shadcn `Alert` with destructive styling mapped to `--err`.
+Rare. `border-err` + short title. Prefer inline error text in forms.
 
 ---
 
-## 6. Lists, tables, empty states
+## 6. Forms & overlays
 
-### Tables
-
-Use shadcn `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`.
-
-| Part | Look |
-| --- | --- |
-| Head | `font-mono text-[10px] uppercase tracking-[0.08em] text-ink-3` |
-| Cell | `text-sm text-ink` |
-| Numeric | `font-mono tabular-nums` |
-| Row hover | `hover:bg-canvas-hover` |
-| Row borders | hairline only; no zebra unless density demands |
-
-Wrap table sections in `AdminCard` when they need a title/action.
-
-### Simple activity / entity lists
-
-Prefer stacked rows inside `AdminCard`:
-
-- Title `text-sm font-medium text-ink`
-- Meta line `font-mono text-[11px] text-ink-3`
-- Trailing `AdminStatusMark` or `Button` `ghost` `sm`
-- Separators: `border-t border-hairline` between rows, not card-per-row
-
-### Empty state
-
-Inside the card/table area:
-
-- One sentence `text-sm text-ink-2`
-- Optional mono hint `text-[12px] text-ink-3`
-- Optional single `Button` `outline` `sm` for the recovery action
-- No illustrations, no dashed “dropzone” art unless the page **is** an uploader
-
-### Loading
-
-- Prefer showing last-known data
-- First load: quiet skeleton using hairline blocks matching `AdminStat` / row heights — not a centered spinner page
-- Soft refresh: keep content; optional mono “Refreshing…” in header meta
+- Short create/edit → `Dialog`
+- Longer create → `Sheet`
+- Labels above fields; `space-y-3` (tight)
+- Confirm delete → `Dialog` with destructive confirm
 
 ---
 
-## 7. Overlays & forms
-
-| Flow | Component | Look notes |
-| --- | --- | --- |
-| Confirm destroy | `Dialog` | Title + short consequence + `Button` outline Cancel + `Button` destructive Confirm |
-| Create / edit short form | `Dialog` or `Sheet` | Fields with `Label` + `Input`/`Select`; submit `Button` default |
-| Mobile nav | `Sheet` left | See shell |
-| Row actions | `DropdownMenu` | Same verbs as bulk actions |
-| Inline help | `Tooltip` | Keyboard hints, truncated text |
-
-Forms:
-
-- Vertical stack `space-y-4`
-- Labels above fields (`Label` + control)
-- Helper text `text-xs text-ink-3`
-- Errors `text-xs text-err`
-- Submit row right-aligned; secondary left/ghost
-
----
-
-## 8. Forbidden patterns
-
-- Hand-rolled buttons, inputs, modals, dropdowns
-- Purple gradients, glow shadows, glassmorphism
-- Marketing hero blocks inside admin
-- Stat cards with icons + sparkline + “vs last week” by default
-- Nested cards, heavy shadows, large radius (`> 12px`) on admin chrome
-- Pill soup / chip clouds as primary navigation
-- Dark mode unless the product already ships a tokenized dark theme
-- Emoji as status indicators
-- A second visual language on one route (“this page is special”)
-
----
-
-## 9. Reference composite API (implement once)
+## 7. Reference composite API
 
 ```tsx
-// @/components/admin/shell.tsx + ui.tsx
-AdminShell({ title, subtitle?, active, generatedAt?, children, jsonHref?, showRefresh?, adminEmail? })
-AdminNav({ active })
+AdminShell({ title, description?, active, children, actions?, adminEmail? })
+AdminNav({ active })           // icon + label rows only
 AdminMobileNav({ active, adminEmail? })
-AdminCard({ title, description?, action?, alert?, children })
-AdminStat({ label, value, hint?, alert? })
-AdminRow({ label, value, alert? })
-AdminAlert({ title, children })
-AdminStageBar({ stages, stageIndex })
+AdminStat({ label, value, hint?, alert? })      // overview only
+AdminCard({ title, description?, action?, children }) // non-table panels
 AdminStatusMark({ status, live?, alert? })
+AdminStageBar({ stages, stageIndex })           // workflow surfaces
 ```
 
-All clickable chrome inside these composites must call shadcn `Button` / `Sheet` / etc.
-Page files compose data + these composites only.
+Page files: data + these composites + shadcn `Table` / `DropdownMenu` / `Button`.

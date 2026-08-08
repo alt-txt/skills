@@ -88,14 +88,13 @@ npx shadcn@latest add table tabs badge separator scroll-area alert card
 
 | Intent | `variant` | `size` |
 | --- | --- | --- |
-| Primary | `default` | `sm` in admin chrome; `default` in forms OK |
+| Primary | `default` | `sm` in chrome |
 | Secondary | `outline` | `sm` |
-| Quiet | `ghost` | `sm` |
-| Danger | `destructive` | `sm` |
-| Icon-only | `outline` or `ghost` | `icon` + `aria-label` |
+| Quiet / row menus | `ghost` | `sm` or `icon` |
+| Danger | `destructive` | `sm` (prefer inside Dialog confirm) |
+| Icon-only | `ghost` | `icon` + `aria-label` |
 
-Do not invent new button classes. Optional ops styling: add
-`font-mono text-[11px] uppercase tracking-[0.08em]` via `className` only.
+Labels: Title Case or sentence case — **not** uppercase tracked mono.
 
 ## Field styling
 
