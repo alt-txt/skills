@@ -13,19 +13,19 @@ Design exceptional dashboard-oriented software: product philosophy, information 
 ## Install
 
 ```bash
-npx skills add sleimanx2/agent-skills
+npx skills add alt-txt/skills
 ```
 
 Global (all projects):
 
 ```bash
-npx skills add sleimanx2/agent-skills -g
+npx skills add alt-txt/skills -g
 ```
 
 Specific skill / agents:
 
 ```bash
-npx skills add sleimanx2/agent-skills \
+npx skills add alt-txt/skills \
   --skill dashboard-product-design-standard \
   -a cursor -a claude-code -a codex \
   -g -y
@@ -34,7 +34,7 @@ npx skills add sleimanx2/agent-skills \
 List without installing:
 
 ```bash
-npx skills add sleimanx2/agent-skills --list
+npx skills add alt-txt/skills --list
 ```
 
 ## Layout
