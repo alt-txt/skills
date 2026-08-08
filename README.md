@@ -12,7 +12,7 @@ Locked **dashboard-only** foundations: cool neutral tokens, dense typography, sp
 
 ### dashboard-product-design-standard
 
-Build Linear-class admin dashboards: compact icon+label nav, table-first pages, Admin\* composites. Uses `dashboard-design-system` for tokens/primitives.
+Build Linear-class admin dashboards: compact icon+label nav, table-first pages, mandatory features (search, bulk actions, filters), Admin\* composites. Uses `dashboard-design-system` for tokens/primitives.
 
 **Use when:** designing, building, or reviewing admin apps, ops dashboards, SaaS consoles, internal tools, data tables, or settings.
 
@@ -58,6 +58,7 @@ dashboard-design-system/
 dashboard-product-design-standard/
 ├── SKILL.md
 ├── components.md            # admin shell + composites
+├── page-features.md         # mandatory features per page type
 ├── visual-system.md         # density + silhouette → dashboard-design-system
 ├── information-architecture.md
 ├── interaction.md

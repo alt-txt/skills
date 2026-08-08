@@ -1,7 +1,10 @@
 # Element catalog + shadcn mapping
 
 **Rule:** Interactive = shadcn (or Admin composite on shadcn).  
-**Quality bar:** Compact, hierarchical, table-first — like a serious ops tool (Linear-class density), not a marketing admin mock.
+**Quality bar:** Compact, hierarchical, table-first — like a serious ops tool (Linear-class density), not a marketing admin mock.  
+**Features:** Every page type must ship the mandatory capabilities in
+[page-features.md](page-features.md) (search, bulk actions, filters, …)—add them
+if missing.
 
 Install missing primitives:
 
@@ -156,13 +159,18 @@ Keep **≤7** primary destinations visible. Push the rest under “More” or Se
 
 ### List / catalog / table pages (default)
 
+**Required features** (not optional): search, filters, sort, checkboxes,
+bulk bar, row `⋯` menu, counts, empty/no-results — see
+[page-features.md](page-features.md).
+
 ```
 AdminShell
-└─ header (compact)
-└─ toolbar row: search Input | filters | view options     (optional)
+└─ header (compact) + count + primary CTA
+└─ toolbar: search Input | filter Select(s) | sort
+└─ bulk bar when selection non-empty
 └─ Table full width of content column
+   - checkbox column + header select-all (filtered set)
    - NOT wrapped in AdminCard
-   - top border or subtle container only if needed
 ```
 
 ### `AdminStat` strip (overview only)

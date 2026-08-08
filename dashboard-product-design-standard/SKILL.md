@@ -2,9 +2,9 @@
 name: dashboard-product-design-standard
 description: >-
   Build Linear-class admin dashboards with compact hierarchy, dense tables,
-  icon+label nav, and mandatory shadcn/ui. Use when designing, building, or
-  reviewing admin apps, ops dashboards, SaaS consoles, internal tools, or
-  settings—not marketing pages.
+  icon+label nav, mandatory page features (search, filters, bulk actions), and
+  shadcn/ui. Use when designing, building, or reviewing admin apps, ops
+  dashboards, SaaS consoles, internal tools, or settings—not marketing pages.
 ---
 
 # Dashboard Product Design Standard
@@ -25,6 +25,10 @@ Foundations: sibling skill `dashboard-design-system`.
 5. **Row actions in `DropdownMenu`** — no always-visible Delete buttons.
 6. **Tokens** from `dashboard-design-system` — cool neutrals, not warm cream/orange brochure.
 7. **Admin composites** from [components.md](components.md).
+8. **Mandatory page features** — for each page type, implement search, filters,
+   selection, bulk actions, empty/error states, etc. per
+   [page-features.md](page-features.md) **even if they do not exist yet**.
+   Restyling alone is incomplete.
 
 ## When to apply
 
@@ -38,9 +42,12 @@ Do **not** use for marketing / landing pages.
 1. Apply `dashboard-design-system` tokens + type + shadcn mapping.
 2. Rebuild shell/nav per [components.md](components.md) (reject verbose nav).
 3. Map IA by **operator frequency** — [information-architecture.md](information-architecture.md).
-4. Page recipe: compact header → optional toolbar → flush `Table`.
-5. Interaction/feel — [interaction.md](interaction.md), [engineering.md](engineering.md).
-6. Pass the checklist below (especially anti-patterns).
+4. **Classify each page** and implement the full feature set in
+   [page-features.md](page-features.md) (add missing search/bulk/filters/etc.).
+5. Page recipe: compact header → toolbar (search/filters) → flush `Table` →
+   bulk bar when selected.
+6. Interaction/feel — [interaction.md](interaction.md), [engineering.md](engineering.md).
+7. Pass the checklist below (especially anti-patterns + features).
 
 ## Product rules
 
@@ -63,16 +70,19 @@ Do **not** use for marketing / landing pages.
 | Icons | lucide-react |
 | Composites | `@/components/admin/*` |
 
-## Page recipe
+## Page recipe (collection)
 
 ```
 AdminShell
 ├── sidebar: brand (h-12) · AdminNav (icon+label) · footer
 └── main
-    ├── header: title (+ 1-line desc) · primary Button
-    ├── optional toolbar: Input search · filters
-    └── Table (flush) | or settings AdminCards
+    ├── header: title + count · primary Button
+    ├── toolbar: search Input · filter Select(s) · sort
+    ├── bulk bar (if selection): N selected · verbs · clear
+    └── Table (flush) + checkboxes + row ⋯ menu
 ```
+
+Full feature matrices: [page-features.md](page-features.md).
 
 ## Quality checklist
 
@@ -82,19 +92,24 @@ AdminShell
 - [ ] Page title ≤ text-xl; no brochure subtitle block
 - [ ] Main list/table not wrapped in a big card
 - [ ] Row actions via DropdownMenu (⋯)
+- [ ] Collection pages have search + filters + URL state
+- [ ] Collection pages have row selection + bulk action bar
+- [ ] Bulk/single verbs share the same actions
+- [ ] Empty, no-results, error, loading states exist
 - [ ] Cool neutral tokens (not cream + orange rail)
 - [ ] All controls are shadcn
 - [ ] Squint test: data surface dominates, not chrome
-- [ ] Empty/error states quiet and useful
+- [ ] Newly required features were implemented, not only restyled
 ```
 
 ## Resources
 
-- [components.md](components.md) — **read first**
+- [components.md](components.md) — shell + element catalog
+- [page-features.md](page-features.md) — **mandatory features per page type**
 - `dashboard-design-system` — tokens, type, shadcn
 - [visual-system.md](visual-system.md) — density + silhouette
 - [information-architecture.md](information-architecture.md)
 - [interaction.md](interaction.md)
 - [engineering.md](engineering.md)
-- [examples.md](examples.md) — includes failed-output critique
+- [examples.md](examples.md)
 - [decisions.md](decisions.md)

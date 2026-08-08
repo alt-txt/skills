@@ -14,9 +14,9 @@ is brochure-level. Destructive actions dominate.
 
 **After (required)**  
 Cool neutral shell (~240px sidebar). Nav: icon + “Inbox”, “Workflows”, “Product
-types”, … only. Header: `text-xl` “Product types” + optional one line + one
-`Button` “New type”. Flush `Table` with Title Case heads; status as quiet dot;
-row `⋯` menu for Refresh / Delete (delete confirms in `Dialog`).
+types”, … only. Header: `text-xl` “Product types” + count + `Button` “New type”.
+Toolbar: search + status filter. Flush `Table` with checkboxes; bulk bar on
+selection (Refresh / Delete); row `⋯` menu; no-results empty state; URL `?q=`.
 
 ---
 
